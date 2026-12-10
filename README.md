@@ -163,3 +163,48 @@ The application demonstrates the required queries, loan operations, and transact
 
 
 
+
+## ER Diagram
+
+```mermaid
+erDiagram
+    AUTHOR ||--o{ BOOK : writes
+    MEMBER ||--o{ LOAN : borrows
+    BOOK ||--o{ LOAN : involved_in
+    BOOK }o--o{ CATEGORY : belongs_to
+
+    AUTHOR {
+        int id PK
+        string name
+        string email UK
+    }
+
+    BOOK {
+        int id PK
+        string title
+        string isbn UK
+        int published_year
+        int author_id FK
+    }
+
+    MEMBER {
+        int id PK
+        string name
+        string email UK
+        datetime joined_at
+    }
+
+    LOAN {
+        int id PK
+        datetime borrowed_at
+        datetime due_at
+        datetime returned_at
+        int member_id FK
+        int book_id FK
+    }
+
+    CATEGORY {
+        int id PK
+        string name UK
+    }
+```

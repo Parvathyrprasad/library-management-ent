@@ -1,3 +1,4 @@
+
 package main
 
 import (
@@ -21,24 +22,37 @@ import (
 )
 
 func main() {
-	// Connect to PostgreSQL.
+	// Read database configuration from environment variables.
 	dbPassword := os.Getenv("DB_PASSWORD")
 	if dbPassword == "" {
-		log.Fatal("DB_PASSWORD environment variable is not set")
+		log.Fatal("DB_PASSWORD environment variable is not set. Please configure your PostgreSQL password.")
 	}
 
+	dbUser := os.Getenv("DB_USER")
+	if dbUser == "" {
+		dbUser = "postgres"
+	}
+
+	dbHost := os.Getenv("DB_HOST")
+	if dbHost == "" {
+		dbHost = "localhost:5432"
+	}
+
+	dbName := os.Getenv("DB_NAME")
+	if dbName == "" {
+		dbName = "library_management_db"
+	}
+
+	// Connect to PostgreSQL.
 	connectionURL := url.URL{
 		Scheme:   "postgres",
-		User:     url.UserPassword("postgres", dbPassword),
-		Host:     "localhost:5432",
-		Path:     "/library_management_db",
+		User:     url.UserPassword(dbUser, dbPassword),
+		Host:     dbHost,
+		Path:     "/" + dbName,
 		RawQuery: "sslmode=disable",
 	}
 
-	driver, err := entsql.Open(
-		dialect.Postgres,
-		connectionURL.String(),
-	)
+	driver, err := entsql.Open(dialect.Postgres, connectionURL.String())
 	if err != nil {
 		log.Fatalf("Failed to connect to database: %v", err)
 	}
@@ -132,7 +146,7 @@ func main() {
 	// 7. Bonus: Borrow a book using a transaction.
 	fmt.Println("\n7. TRANSACTION - BORROW BOOK")
 
-	// Find a book that does not have an active loan.
+	// Find a book that does not currently have an active loan.
 	availableBook, err := client.Book.Query().
 		Where(
 			book.Not(

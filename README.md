@@ -109,42 +109,53 @@ The application connects to PostgreSQL using the database name `library\_managem
 Update the PostgreSQL connection string in `main.go` with your own database credentials before running the application. Do not commit database passwords or other secrets to GitHub.
 
 
+## How to Run
 
-\## How to Run
+### Prerequisites
+- Go installed
+- Docker Desktop installed
+- PostgreSQL running
 
+### 1. Start PostgreSQL
+Start your PostgreSQL Docker container.
 
+### 2. Create the Database
+Create a database named `library_management_db`.
 
-1\. Start PostgreSQL using Docker.
+### 3. Configure Database Connection
 
-2\. Create the database `library\_management\_db`.
+Set your PostgreSQL credentials using environment variables in Windows CMD:
 
-3\. Update the database connection string.
+```cmd
+set DB_USER=postgres
+set DB_PASSWORD=your_postgres_password
+set DB_HOST=localhost:5432
+set DB_NAME=library_management_db
+```
 
-4\. Download dependencies:
+Replace `your_postgres_password` with your own PostgreSQL password.
 
+### 4. Download Dependencies
 
+```cmd
+go mod tidy
+```
 
-&#x20;  `go mod tidy`
+### 5. Run the Application
 
+```cmd
+go run .
+```
 
+The application automatically creates the required tables and inserts sample data when the database is empty.
 
-5\. Run the application:
+## Build
 
+To build the project, run:
 
-
-&#x20;  `go run .`
-
-
-
-\## Build
-
-Run:
-
-
-
-`go build ./...`
-
-
+```cmd
+go build ./...
+```
 
 \## Testing
 
